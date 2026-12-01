@@ -1,6 +1,6 @@
 usage:
-  mandatory-flags: ""
   report: false
   software-stack-deployment:
     conda: false
-    singularity: false
+    apptainer: false
+    apptainer+conda: false
