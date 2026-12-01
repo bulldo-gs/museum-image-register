@@ -1,0 +1,51 @@
+import csv
+import hashlib
+import re
+import shutil
+from pathlib import Path
+
+from snakemake.exceptions import WorkflowError
+
+configfile: "config/config.yaml"
+
+register = Path(config["register"])
+captures = Path("captures")
+batch = hashlib.sha256(register.read_bytes()).hexdigest()[:16]
+copies = {}
+
+with register.open(encoding="utf-8-sig", newline="") as file:
+    rows = csv.DictReader(file)
+    if rows.fieldnames != ["capture", "archive_id", "view"]:
+        raise WorkflowError("Use the header capture,archive_id,view.")
+    views = {"main": "", "detail": "_d"}
+    for number, row in enumerate(rows, start=2):
+        name, archive_id, view = (row[key] or "" for key in rows.fieldnames)
+        if None in row or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._ -]*", name):
+            raise WorkflowError(f"Row {number}: enter one capture filename.")
+        source = captures / name
+        extension = source.suffix.lower()
+        if extension not in {".jpg", ".jpeg", ".png", ".tif", ".tiff"}:
+            raise WorkflowError(f"Row {number}: unsupported image extension.")
+        if source.is_symlink() or not source.is_file():
+            raise WorkflowError(f"Row {number}: missing regular file {source}.")
+        if not re.fullmatch(r"[0-9]{3,12}", archive_id) or view not in views:
+            raise WorkflowError(f"Row {number}: use a 3–12 digit text ID and main or detail.")
+        target = f"ARC-{archive_id}{views[view]}{extension}"
+        if target in copies:
+            raise WorkflowError(f"Row {number}: {target} already maps to {copies[target]}.")
+        copies[target] = str(source)
+
+if not copies:
+    raise WorkflowError("Add at least one capture to the register.")
+
+rule all:
+    input:
+        expand("results/{batch}/{filename}", batch=[batch], filename=sorted(copies))
+
+rule access_copy:
+    input:
+        lambda wildcards: copies[wildcards.filename]
+    output:
+        "results/" + batch + "/{filename}"
+    run:
+        shutil.copyfile(input[0], output[0])

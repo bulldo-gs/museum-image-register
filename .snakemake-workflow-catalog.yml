@@ -1,0 +1,6 @@
+usage:
+  mandatory-flags: ""
+  report: false
+  software-stack-deployment:
+    conda: false
+    singularity: false
