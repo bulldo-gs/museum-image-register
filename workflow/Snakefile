@@ -49,3 +49,17 @@ rule access_copy:
         "results/" + batch + "/{filename}"
     run:
         shutil.copyfile(input[0], output[0])
+
+
+rule transfer:
+    input:
+        register=str(register),
+        license="LICENSE",
+        images=expand("results/{batch}/{filename}", batch=[batch], filename=sorted(copies))
+    output:
+        bag=f"results/{batch}/ferry-point-bag.zip",
+        receipt=f"results/{batch}/receiver-register.xlsx"
+    params:
+        access_by_capture={Path(source).name: target for target, source in copies.items()}
+    script:
+        "../transfer/build_transfer.py"
