@@ -18,3 +18,7 @@ Treat `results/` as generated output. Keep original captures and your register o
 ## Review the collection record behind an image
 
 Two shell records share a catalog number. Their preparation notes may identify different objects even when their filenames look alike. Compare the record fields in Google Sheets, then hand the reviewed occurrence table to a second curator. [Darwin Core specimen review](specimen-review/README.md)
+
+## Give the images to a second registrar
+
+Use the two access copies and their accession mapping to rehearse a museum transfer. The second registrar checks a SHA-256 BagIt package, records independent file checks in an editable spreadsheet, and investigates an altered, missing or renamed desk scan. [Download and validate the Ferry Point transfer](transfer/README.md)
