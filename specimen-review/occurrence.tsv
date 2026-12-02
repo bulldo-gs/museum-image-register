@@ -1,0 +1,10 @@
+occurrenceID	institutionCode	collectionCode	catalogNumber	basisOfRecord	scientificName	preparations	recordNumber
+urn:example:demo:1	DEMO	SHELL	007	PreservedSpecimen	Patella vulgata	dry shell	A-1
+urn:example:demo:1	DEMO	SHELL	007	PreservedSpecimen	Patella vulgata	dry shell	A-1
+urn:example:demo:2	DEMO	SHELL	010	PreservedSpecimen	Littorina littorea	dry shell	A-2
+urn:example:demo:3	DEMO	SHELL	010	PreservedSpecimen	Littorina littorea	dry shell	A-2
+urn:example:demo:4	DEMO	SHELL	014	PreservedSpecimen	Mytilus edulis	left valve	A-3
+urn:example:demo:5	DEMO	SHELL	014	PreservedSpecimen	Mytilus edulis	right valve	A-4
+urn:example:demo:6	DEMO	SHELL		PreservedSpecimen	Patella vulgata	dry shell	A-5
+urn:example:demo:7	DEMO	SHELL		PreservedSpecimen	Patella vulgata	dry shell	A-6
+urn:example:demo:8	DEMO	TEACH	014	PreservedSpecimen	Mytilus edulis	left valve	A-3

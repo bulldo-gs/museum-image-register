@@ -14,3 +14,7 @@ Use Python with Snakemake 9.27.2 installed. For an isolated installation with uv
 Treat `results/` as generated output. Keep original captures and your register outside it. The workflow runs locally. The naming scheme here is fictional. CDLI documents its own spreadsheet-to-image handover in its [image acquisition and processing guide](https://cdli.earth/docs/images-acquisition-and-processing#files-renaming).
 
 [Import the same teaching photos into a Tropy project](https://bulldo.gs/demos/tropy-photo-import/?utm_source=github&utm_medium=workflow&utm_campaign=museum-image-register#archive-access-copies).
+
+## Review the collection record behind an image
+
+Two shell records share a catalog number. Their preparation notes may identify different objects even when their filenames look alike. Compare the record fields in Google Sheets, then hand the reviewed occurrence table to a second curator. [Darwin Core specimen review](specimen-review/README.md)
