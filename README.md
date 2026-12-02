@@ -21,4 +21,4 @@ Two shell records share a catalog number. Their preparation notes may identify d
 
 ## Give the images to a second registrar
 
-Use the two access copies and their accession mapping to rehearse a museum transfer. The second registrar checks a SHA-256 BagIt package, records independent file checks in an editable spreadsheet, and investigates an altered, missing or renamed desk scan. [Download and validate the Ferry Point transfer](transfer/README.md)
+Use the two access copies and their accession mapping to rehearse a museum transfer. The second registrar checks a SHA-256 BagIt package, records independent file checks in an editable spreadsheet, and investigates an altered, missing or renamed desk scan. [Get the transfer bag and receiving spreadsheet](https://github.com/bulldo-gs/museum-image-register/releases/tag/2026-12-02-ferry-point-transfer) · [Follow the registrar’s validation steps](transfer/README.md)
